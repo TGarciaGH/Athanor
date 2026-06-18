@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Athanor — Le Grand Œuvre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="stage-root">
+  <div id="board">
+
+    <!-- texture & vignette overlays -->
+    <div class="tex-grain"></div>
+    <div class="tex-vignette"></div>
+    <div class="tex-glyphs">🜂 ♄ ☿ 🜍 🜔 ♃ 🜄 ☉ 🜁 ♀ 🜃 ☽ 🜀 ♂ 🜖 🜅 🜆 🜈 🜓 🜕 🜂 ♄ ☿ 🜍 🜔 ♃ 🜄 ☉ 🜁 ♀ 🜃 ☽ 🜀 ♂ 🜖 🜅 🜆 🜈 🜓 🜕 🜂 ♄ ☿ 🜍 🜔 ♃ 🜄 ☉ 🜁 ♀ 🜃 ☽ 🜀 ♂ 🜖 🜅 🜆 🜈 🜓 🜕 🜂 ♄ ☿ 🜍 🜔 ♃ 🜄 ☉ 🜁 ♀ 🜃 ☽ 🜀 ♂</div>
+
+    <!-- ===================== HEADER / HUD ===================== -->
+    <header class="hud">
+      <div class="hud-crest">
+        <div class="crest-orb">🜂</div>
+        <div>
+          <div class="crest-name">Athanor</div>
+          <div class="crest-sub">Le Grand Œuvre</div>
+        </div>
+      </div>
+      <div class="hud-motto">
+        <span class="mono">☿</span>
+        <span class="motto-txt">Solve et Coagula</span>
+        <span class="mono">🜔</span>
+      </div>
+      <div class="hud-cal">
+        <div class="cal-txt">
+          <div class="cal-lbl">Calendrier</div>
+          <div class="cal-day" id="hud-day">XIV jour · Mars</div>
+        </div>
+        <div class="cal-planet" id="hud-planet"></div>
+      </div>
+      <div class="hud-gauges">
+        <div class="hud-susp">
+          <div class="susp-lbl">Soupçon · Inquisition</div>
+          <div class="susp-track"><div class="susp-fill" id="hud-susp-fill"></div><div class="susp-marker"></div></div>
+          <div class="susp-ends"><span>Discret</span><span>Surveillé</span></div>
+        </div>
+        <div class="hud-stat" title="Florins"><div class="stat-num" id="hud-florins">412</div><div class="stat-lbl">Florins</div></div>
+        <div class="hud-stat" title="Charbon (℔)"><div class="stat-num" id="hud-charbon">14</div><div class="stat-lbl">Charbon</div></div>
+        <div class="hud-stat" title="Santé"><div class="stat-num" id="hud-health">100</div><div class="stat-lbl">Santé</div></div>
+      </div>
+    </header>
+
+    <!-- ===================== MAIN GRID ===================== -->
+    <div class="grid">
+
+      <!-- ---------- LEFT : CABINET ---------- -->
+      <aside class="col-cabinet">
+        <div class="col-hdr"><div class="col-title">Cabinet</div><div class="col-tag">⚖ Matières</div></div>
+        <div class="cabinet-scroll" id="cabinet-scroll"></div>
+      </aside>
+
+      <!-- ---------- CENTER : LAB ---------- -->
+      <section class="col-lab">
+
+        <!-- equipment shelf -->
+        <div class="shelf">
+          <div class="shelf-hdr">
+            <span>Verrerie &amp; vaisseaux</span>
+            <span class="rule"></span>
+            <span class="shelf-note">clique pour choisir le vase</span>
+          </div>
+          <div class="shelf-plank">
+            <div class="vessel-shelf" id="vessel-shelf"></div>
+            <div class="plank-board"></div>
+          </div>
+        </div>
+
+        <!-- athanor stage -->
+        <div class="stage">
+          <div class="floor-glow"></div>
+
+          <!-- hanging glyph plates -->
+          <div class="glyph-plates left"><div>🜂</div><div>🜄</div><div>🜁</div></div>
+          <div class="glyph-plates right"><div>🜃</div><div>🜀</div><div>☿</div></div>
+
+          <!-- decorative furnace -->
+          <div class="furnace">
+            <div class="furn-dome"></div>
+            <div class="furn-crucible"><div class="cruc-rim"></div></div>
+            <div class="furn-body">
+              <div class="firebox">
+                <div class="embers"></div>
+                <div class="ember a"></div><div class="ember b"></div>
+                <div class="log l1"></div><div class="log l2"></div>
+              </div>
+              <div class="firebox-fit"></div>
+              <div class="furn-sigil">🜂</div>
+              <div class="vent left">☉</div><div class="vent right">☽</div>
+            </div>
+            <div class="hearth"></div><div class="hearth-foot"></div>
+          </div>
+
+          <!-- action layer (plate / procedure palette) -->
+          <div class="stage-action" id="stage-action"></div>
+
+          <!-- minigame overlay mount -->
+          <div id="minigame-root"></div>
+        </div>
+
+        <!-- cadrans (conditions) -->
+        <div class="cadrans">
+          <div class="cadran" id="cadran-feu"></div>
+          <div class="cadran" id="cadran-temps"></div>
+          <div class="cadran" id="cadran-vase"></div>
+          <div class="cadran" id="cadran-dosage"></div>
+        </div>
+
+        <!-- toolbar -->
+        <div class="toolbar" id="toolbar"></div>
+      </section>
+
+      <!-- ---------- RIGHT : FICHE / COMMANDE / GRIMOIRE ---------- -->
+      <aside class="col-right">
+        <div class="right-scroll">
+          <div class="col-hdr"><div class="col-title">Fiche de matière</div><span class="rule"></span></div>
+          <div id="fiche-body"></div>
+
+          <div class="section-divider"></div>
+
+          <div class="col-hdr"><div class="col-title">Commandes</div><span class="rule"></span></div>
+          <div id="commande-body"></div>
+
+          <div class="section-divider"></div>
+
+          <div class="grimoire-bar" id="grimoire-body"></div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
